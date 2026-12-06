@@ -6528,6 +6528,16 @@ pub async fn fetch_quota_with_retry_ext(
                         "✅ [Probe] Account {} recovered from account-level 403 lock",
                         account.email
                     ));
+                } else if let Err(e) = save_account(account) {
+                    // Bug fix (#4201)：探针确认为 NotBanned 后才落盘 last_ban_probed_at，
+                    // 否则 update_account_quota_internal 重新 load_account 时会读到旧值（null），
+                    // 导致 6 小时冷却机制失效，每次刷新额度都重复发起探针请求。
+                    // 只在 NotBanned 分支落盘（而不是进入探针前）是刻意的：Unknown（网络/429/验证挑战）
+                    // 并不是可缓存的权威结果，若提前落盘会把冷却窗口白白消耗在一次失败的探针上。
+                    modules::logger::log_warn(&format!(
+                        "Failed to persist ban probe timestamp for {}: {}",
+                        account.email, e
+                    ));
                 }
             }
             crate::modules::quota::BanProbeOutcome::Unknown => {
