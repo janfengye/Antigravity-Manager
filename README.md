@@ -1,17 +1,17 @@
-# Antigravity Tools 🚀
-> Professional Account Management & Protocol Proxy System for AI Services (v5.0.7)
+# Antigravity Tools
+> A local desktop manager and API gateway for Antigravity accounts.
 
 <div align="center">
   <img src="public/icon.png" width="100" height="100" alt="Antigravity Tools Logo">
   <h3>Antigravity Tools</h3>
-  <p>Multi-platform automation & multi-account matrix dispatch console</p>
+  <p>Manage accounts, route requests, and connect AI clients through one local gateway.</p>
 
   <p>
     <a href="https://github.com/lbjlaq/Antigravity-Manager/releases">
       <img src="https://img.shields.io/github/v/release/lbjlaq/Antigravity-Manager?color=blue&style=flat-square" alt="GitHub release">
     </a>
     <a href="https://github.com/lbjlaq/Antigravity-Manager">
-      <img src="https://img.shields.io/badge/Version-5.0.7-blue?style=flat-square" alt="Version">
+      <img src="https://img.shields.io/github/v/tag/lbjlaq/Antigravity-Manager?style=flat-square" alt="Latest version tag">
     </a>
     <img src="https://img.shields.io/badge/Tauri-v2-orange?style=flat-square" alt="Tauri">
     <img src="https://img.shields.io/badge/Backend-Rust-red?style=flat-square" alt="Rust">
@@ -27,11 +27,11 @@
   </a>
 
   <p>
-    <a href="#-detailed-feature-matrix">Features</a> •
-    <a href="#-gui-overview">GUI Overview</a> •
-    <a href="#%EF%B8%8F-architecture">Architecture</a> •
-    <a href="#-installation">Installation</a> •
-    <a href="#-quick-integration-examples">Integration</a>
+    <a href="#what-it-does">What it does</a> •
+    <a href="#screenshots">Screenshots</a> •
+    <a href="#architecture">Architecture</a> •
+    <a href="#installation">Installation</a> •
+    <a href="#quick-integration-examples">Integration</a>
   </p>
 
   <p>
@@ -42,21 +42,11 @@
 
 ---
 
-**Antigravity Tools** is an all-in-one desktop application designed for developers and AI enthusiasts. It perfectly combines multi-account management, protocol conversion, and smart request scheduling to provide you with a stable, high-speed, and low-cost **Local AI Relay Station**.
+Antigravity Tools is a desktop app for managing Antigravity accounts and a local gateway for AI clients. It brings account status, quota-aware routing, protocol compatibility, and request monitoring into one place. Run it on your desktop, or use its headless deployment options on a server.
 
-By leveraging this app, you can transform common Web Sessions (Google/Anthropic) into standardized API interfaces, completely eliminating the protocol gap between different providers.
+Use an existing account pool with compatible OpenAI, Anthropic, Gemini, and agent clients. The gateway translates supported client requests into the upstream Antigravity/Gemini format and applies shared routing and safety rules before sending them upstream.
 
-## 📦 Editions & Quick Download
-
-Choose the channel that best fits your workflow (both editions share `~/.antigravity_tools/` seamlessly and can run side-by-side):
-
-| Edition / Channel | Positioning | Best For | Direct Download / Homebrew |
-| :--- | :--- | :--- | :--- |
-| **🚀 Antigravity Tools (Stable)** | Full AI protocol proxy &amp; relay gateway (`main`) | Local OpenAI / Anthropic Claude / Gemini API conversion, Docker &amp; headless deployment | **[Download Latest](https://github.com/lbjlaq/Antigravity-Manager/releases/latest)** · `brew install --cask antigravity-tools` |
-| **🧪 Antigravity Tools (Beta Preview)** | Early-access preview builds (`beta`) | Testing upcoming model routing &amp; protocol adaptations | **[Download Preview](https://github.com/lbjlaq/Antigravity-Manager/releases/tag/preview)** |
-| **⚡ Antigravity Manager (Zero-Proxy)** | Lightweight native 4-host switcher, dual-pool quota monitor, local SQLite telemetry &amp; `am` CLI ([`antigravity-manager`](https://github.com/lbjlaq/Antigravity-Manager/tree/antigravity-manager)) | Seamless account switching &amp; quota monitoring without running a local proxy | **[Download Manager](https://github.com/lbjlaq/Antigravity-Manager/releases/tag/antigravity-manager)** · `brew install --cask antigravity-manager` |
-
-> First time using Homebrew? Run `brew tap lbjlaq/antigravity-manager https://github.com/lbjlaq/Antigravity-Manager` once, then install either cask above.
+**Get started:** [Download the latest stable release](https://github.com/lbjlaq/Antigravity-Manager/releases/latest) · [Try beta previews](https://github.com/lbjlaq/Antigravity-Manager/releases/tag/preview) · [Installation options](#installation)
 
 ## 💖 Sponsors
 
@@ -93,42 +83,28 @@ If you like this project, you might also be interested in:
 
 *   **[Antigravity-Tools-LS](https://github.com/lbjlaq/Antigravity-Tools-LS)**: A Language Server Protocol (LSP) designed for AI protocols, providing you with smarter code completion, diagnostics, and protocol debugging experiences.
 
-## 🌟 Detailed Feature Matrix
+## What it does
 
-### 1. 🎛️ Smart Account Dashboard
-*   **Global Real-time Monitoring**: Instant insight into the health of all accounts, including average remaining quotas for Gemini Pro, Gemini Flash, Claude, and Gemini Image generation.
-*   **Smart Recommendation**: The system uses a real-time algorithm to filter and recommend the "Best Account" based on quota redundancy, supporting **one-click switching**.
-*   **Active Account Snapshot**: Visually displays the specific quota percentage and the last synchronization time of the currently active account.
+| Area | What you can do |
+| :--- | :--- |
+| **Accounts** | Add accounts with OAuth, import account data, inspect quota and status, organize the pool, and switch the active client account. |
+| **Gateway** | Expose local OpenAI Chat Completions, OpenAI Responses, Anthropic Messages, and Gemini-compatible API routes for supported clients. |
+| **Routing** | Map client model names, select eligible accounts, and configure account priorities and proxy-pool behavior. |
+| **Operations** | View request logs and usage statistics, inspect gateway health, and configure access controls. |
+| **Deployment** | Run the desktop app or deploy the gateway in Docker, headless Linux/Windows environments, and Android Termux. |
 
-### 2. 🔐 Powerful Account Management
-*   **OAuth 2.0 Authorization (Auto/Manual)**: Pre-generates a copyable authorization URL so you can finish auth in any browser; after the callback, the app auto-completes and saves the account (use “I already authorized, continue” if needed).
-*   **Multi-dimensional Import**: Supports single token entry, JSON batch import, and automatic hot migration from V1 legacy databases.
-*   **Gateway-level Views**: Supports switching between "List" and "Grid" views. Provides 403 Forbidden detection, automatically marking and skipping accounts with permission anomalies.
+The gateway uses protocol adapters at the boundary and a shared request pipeline for routing, prompt handling, and upstream calls. Compatibility depends on the endpoint and feature; see the [API reference](docs/API_REFERENCE.md) and integration examples before choosing a client.
 
-### 3. 🔌 Protocol Conversion & Relay (API Proxy)
-*   **Multi-Protocol Adaptation (Multi-Sink)**:
-    *   **OpenAI Format**: Provides `/v1/chat/completions` endpoint, compatible with 99% of existing AI apps.
-    *   **Anthropic Format**: Provides native `/v1/messages` interface, supporting all features of **Claude Code CLI** (e.g., chain-of-thought, system prompts).
-    *   **Gemini Format**: Supports direct calls from official Google AI SDKs.
-*   **Smart Self-healing**: When a request encounters `429 (Too Many Requests)` or `401 (Expired)`, the backend triggers **millisecond-level automatic retry and silent rotation**, ensuring business continuity.
+## Screenshots
 
-### 4. 🔀 Model Router Center
-*   **Series-based Mapping**: Classify complex original model IDs into "Series Groups" (e.g., routing all GPT-4 requests uniformly to `gemini-3-pro-high`).
-*   **Expert Redirection**: Supports custom regex-level model mapping for precise control over every request's landing model.
-*   **Tiered Routing [New]**: Automatically prioritizes models based on account tiers (Ultra/Pro/Free) and reset frequencies to ensure stability for high-volume users.
-*   **Silent Background Downgrading [New]**: Intelligently identifies background tasks (e.g., Claude CLI title generation) and reroutes them to Flash models to preserve premium quota.
+### Dashboard
 
-### 5. 🎨 Multimodal & Imagen 3 Support
-*   **Advanced Image Control**: Supports precise control over image generation tasks via OpenAI `size` (e.g., `1024x1024`, `16:9`) parameters or model name suffixes.
-*   **Enhanced Payload Support**: The backend supports payloads up to **100MB** (configurable), more than enough for 4K HD image recognition and processing.
+![Antigravity Tools dashboard showing account health and quota overview](docs/images/readme/dashboard-en.jpg)
 
-## 📸 GUI Overview
+### Account management
 
-| | |
-| :---: | :---: |
-| ![Dashboard - Global Quota Monitoring & One-click Switch](docs/images/dashboard-light.png) <br> Dashboard | ![Account List - High-density Quota Display & Smart 403 Labeling](docs/images/accounts-light.png) <br> Account List |
-| ![About Page - About Antigravity Tools](docs/images/about-dark.png) <br> About Page | ![API Proxy - Service Control](docs/images/v3/proxy-settings.png) <br> API Proxy |
-| ![Settings - General Config](docs/images/settings-dark.png) <br> Settings | |
+![Antigravity Tools account management page with an empty account pool](docs/images/readme/accounts-en.jpg)
+
 
 ### 💡 Usage Examples
 
@@ -137,21 +113,20 @@ If you like this project, you might also be interested in:
 | ![Claude Code Web Search - Structured source and citation display](docs/images/usage/claude-code-search.png) <br> Claude Code Web Search | ![Cherry Studio Deep Integration - Native echo of search citations and source links](docs/images/usage/cherry-studio-citations.png) <br> Cherry Studio Integration |
 | ![Imagen 3 Advanced Drawing - Perfect restoration of Prompt artistic conception and details](docs/images/usage/image-gen-nebula.png) <br> Imagen 3 Advanced Drawing | ![Kilo Code Integration - Multi-account high-speed rotation and model penetration](docs/images/usage/kilo-code-integration.png) <br> Kilo Code Integration |
 
-## 🏗️ Architecture
+## Architecture
 
 ```mermaid
 graph TD
-    Client([External Apps: Claude Code/NextChat]) -->|OpenAI/Anthropic| Gateway[Antigravity Axum Server]
-    Gateway --> Middleware[Middleware: Auth/Rate Limit/Logs]
-    Middleware --> Router[Model Router: ID Mapping]
-    Router --> Dispatcher[Dispatcher: Rotation/Weights]
-    Dispatcher --> Mapper[Request Mapper]
-    Mapper --> Upstream[Upstream: Google/Anthropic API]
-    Upstream --> ResponseMapper[Response Mapper]
-    ResponseMapper --> Client
+    Client([AI clients]) --> Adapters[OpenAI Responses / Chat, Anthropic, Gemini adapters]
+    Adapters --> Pipeline[Shared request pipeline]
+    Pipeline --> Routing[Model and account routing]
+    Routing --> Upstream[Antigravity / Gemini upstream]
+    Upstream --> Pipeline
+    Pipeline --> Adapters
+    Adapters --> Client
 ```
 
-## 📥 Installation
+## Installation
 
 ### Option A: Terminal Installation (Recommended)
 
@@ -395,7 +370,7 @@ env WEBKIT_DISABLE_DMABUF_RENDERER=1 ANTIGRAVITY_FORCE_WAYLAND=1 antigravity-too
 
 </details>
 
-## 🔌 Quick Integration Examples
+## Quick Integration Examples
 
 ### 🔐 OAuth Authorization Flow (Add Account)
 1. Go to `Accounts` → `Add Account` → `OAuth`.
@@ -417,10 +392,11 @@ Accounts that share one exit IP, or log in from datacenter IPs, are easier to li
    ```text
    socks5://user:pass@203.0.113.10:1080
    http://user:pass@203.0.113.11:8080
+   https://user:pass@203.0.113.13:8443
    203.0.113.12:8080:user:pass
    ```
 
-   `host:port:user:pass` lines (the ProxyLane static IP export format) are imported as `http://`. A rotating residential session per account looks like:
+   Explicit `http://`, `https://`, `socks5://` and `socks5h://` URLs keep their scheme. Scheme-less entries use the protocol selected in the import dialog (HTTP by default). For self-signed TLS certificates, enable **Skip TLS certificate verification** in the proxy editor; this also disables certificate checks for destination sites reached through that proxy. A rotating residential session per account looks like:
 
    ```text
    http://USER_c_US_city_Chicago_s_acc01_ttl_72h:PASS@us.gw.proxylane.dev:10000
@@ -654,10 +630,7 @@ In clients that support OpenAI protocol (e.g., Cherry Studio), you can configure
 
 ## 📝 Changelog
 
-- **v5.0.7 (2026-12-17)**: On Windows, switching agy CLI accounts now syncs credentials to enabled WSL environments while preserving shared Classic credentials. (Fixes #4240, PR #4251, Thanks to @koeria)
-
-
-> **v5.0.6** (2026-12-06): Reliable account ban-probe cooldown persistence and dynamic model selection (Fixes #4201, PR #4218, #4221); Hub desktop credential fallback on account switch (Fixes #4149, PR #4169); configurable non-network `requestType` with the existing default preserved (Fixes #4160, PR #4170); OAuth code resubmission success handling (Fixes #4193, PR #4196); Accounts-page accessibility improvements (PR #4182, #4183); corrected ProxyLane pricing and English README navigation (PR #4197, #4179). (Thanks to @koeria, @chenxiaokeng666-prog, @SwiftAdviser)
+> Latest version **v5.0.8** (2026-12-21): Dual-channel authorization, system proxy inheritance & Hub `2.42.0` alignment — coexisting legacy personal and 2.40+ Unified grants with independent refresh and consumer track header injection (Fixes #4351, #4357; PR #4359, Thanks to @koeria); hardened 2.40+ unified credential writes and Workspace team quota detection (Fixes #4354); unified toggle for hiding unlisted official models and single-model fallback warmup (Fixes #4358); cross-platform system proxy inheritance without TUN mode (`use_system_proxy` enabled by default); built-in Antigravity Hub fingerprint updated to `2.42.0` (`cl=1047352452`); shared account token stats row decoding in hybrid queries (Ref #4342; PR #4353, Thanks to @cubelikeplayDaniel).
 
 👉 **[View Full Changelog → CHANGELOG_EN.md](CHANGELOG_EN.md)**
 

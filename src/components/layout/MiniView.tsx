@@ -1,3 +1,4 @@
+import { showToast } from '../common/ToastContainer';
 import { useEffect, useState, useMemo } from 'react';
 import {
     Maximize2, RefreshCw, ShieldAlert, Tag, Users,
@@ -374,7 +375,8 @@ export default function MiniView() {
         setIsSwitching(true);
         setShowAccountList(false);
         try {
-            await switchAccount(accountId, activeTab);
+            const result = await switchAccount(accountId, activeTab);
+            if (result === 'legacy-warning') showToast(t('announcements.warning'), 'warning', 9000);
             await fetchAccounts();
             await fetchCurrentAccount();
         } catch (err) {
@@ -1109,6 +1111,7 @@ export default function MiniView() {
                         onClick={handleQuitApp}
                         className="p-1.5 rounded-lg text-gray-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer"
                         title={t('tray.quit', '退出应用')}
+                        aria-label={t('tray.quit', 'Quit Application')}
                     >
                         <Power size={13} />
                     </button>

@@ -1,4 +1,13 @@
 {
+    "announcements": {
+        "title": "Thông báo",
+        "heading": "Xác thực Antigravity 2.40+",
+        "body": "Bạn vẫn có thể chuyển sang tài khoản chỉ có xác thực cá nhân cũ nhưng có thể bị đăng xuất khi gia hạn sau khoảng một giờ.",
+        "action": "Trong Tài khoản, nhấn Cũ +, chọn Unified và đăng nhập bằng cùng tài khoản Google để giữ cả hai phương thức.",
+        "ack": "Đã hiểu, không hiện lại",
+        "warning": "Đã chuyển tài khoản. Phiên có thể kết thúc sau một giờ. Hãy thêm xác thực Unified.",
+        "team": "Hạn mức nhóm / Trả theo mức sử dụng (PAYG)"
+    },
     "thinking_adaptive": {
         "title": "Mức suy nghĩ: thích ứng qua gateway (theo catalog chính thức)",
         "tag": "Khuyến nghị",
@@ -523,6 +532,20 @@
         "switch_next_short": "Tiếp",
         "weekly_exhausted_tooltip": "Hạn mức tuần đã cạn, đã kích hoạt bảo vệ",
         "type": {
+            "modern": "Doanh nghiệp / Unified (2.40+)",
+            "gcp_opt_in": "Dùng dự án GCP / Vertex AI doanh nghiệp (bỏ chọn nếu là tài khoản cá nhân)",
+            "legacy": "Cũ",
+            "dual": "Kép",
+            "channel_badge": {
+                "enterprise": "DN",
+                "enterprise_title": "Kênh doanh nghiệp",
+                "personal_title": "Kênh cá nhân; thêm quyền doanh nghiệp bằng cùng tài khoản Google",
+                "dual_title": "Hai kênh: cá nhân + doanh nghiệp"
+            },
+            "unknown_channel": "Chưa xác định",
+            "supplement": "Trong Tài khoản, nhấn Cũ +, chọn Unified và đăng nhập bằng cùng tài khoản Google để giữ cả hai phương thức.",
+            "unified": "Unified (2.40+)",
+            "unified_desc": "Trong Tài khoản, nhấn Cũ +, chọn Unified và đăng nhập bằng cùng tài khoản Google để giữ cả hai phương thức.",
             "personal": "Tài khoản cá nhân",
             "enterprise": "Doanh nghiệp / GCP (Vertex AI)"
         },
@@ -549,7 +572,13 @@
         "selected_count": "Đã chọn {{count}}",
         "clear_selection": "Bỏ chọn",
         "select_all": "Chọn tất cả tài khoản",
-        "select_account": "Chọn {{email}}"
+        "select_account": "Chọn {{email}}",
+        "tag_editor": {
+            "preset_manage": "Quản lý",
+            "preset_done": "Xong",
+            "preset_reset": "Đặt lại",
+            "preset_add_placeholder": "Thẻ nhanh mới..."
+        }
     },
     "settings": {
         "save": "Lưu Cài đặt",
@@ -617,17 +646,28 @@
             "auto_sync": "Tự động cập nhật tài khoản hiện tại",
             "auto_sync_desc": "Tự động cập nhật thông tin tài khoản đang hoạt động theo chu kỳ",
             "sync_interval": "Chu kỳ đồng bộ (giây)",
-            "auto_switch_classic": "Tự động chuyển đổi nóng cho bản Classic",
-            "auto_switch_classic_badge": "Chỉ dành cho Classic",
-            "auto_switch_classic_desc": "Khi kiểm tra định kỳ phát hiện hạn mức tài khoản hiện tại của Antigravity Classic xuống dưới ngưỡng, tự động chuyển mượt mà sang tài khoản khả dụng tốt nhất trong nhóm (Chỉ áp dụng cho Classic Standalone; IDE và CLI không được hỗ trợ do hạn chế kiến trúc client).",
+            "auto_switch_classic": "Tự động chuyển",
+            "auto_switch_classic_badge": "Classic",
+            "auto_switch_classic_desc": "Tự động chuyển sang tài khoản có hạn mức cao hơn khi dưới ngưỡng.",
             "auto_switch_threshold_label": "Ngưỡng kích hoạt chuyển đổi",
-            "auto_switch_threshold_hint": "Kích hoạt chuyển đổi khi bất kỳ nhóm hạn mức được theo dõi nào ≤ {{pct}}%",
+            "auto_switch_threshold_hint": "Kích hoạt khi nhóm theo dõi ≤ {{pct}}%",
             "auto_switch_models_label": "Nhóm hạn mức theo dõi",
             "auto_switch_models_hint": "Chọn ít nhất một nhóm. Chuyển đổi sẽ kích hoạt nếu bất kỳ nhóm nào xuống dưới ngưỡng.",
             "auto_switch_gemini": "Nhóm Gemini",
             "auto_switch_gemini_desc": "Bao gồm Pro / Flash / Tạo ảnh",
             "auto_switch_third_party": "Model bên thứ ba",
             "auto_switch_third_party_desc": "Bao gồm Claude 3.7 / 3.5 / GPT",
+            "auto_switch_multi_badge": "Đa client",
+            "auto_switch_targets_label": "Client mục tiêu",
+            "auto_switch_targets_hint": "Mặc định Classic; agy chỉ đổi khi nhàn rỗi",
+            "auto_switch_target_classic": "Classic",
+            "auto_switch_target_classic_desc": "Khởi động lại language_server",
+            "auto_switch_target_ide": "IDE",
+            "auto_switch_target_ide_desc": "Khởi động lại language_server",
+            "auto_switch_target_acp": "ACP",
+            "auto_switch_target_acp_desc": "Cập nhật thông tin và khởi động lại ACP",
+            "auto_switch_target_agy": "agy CLI",
+            "auto_switch_target_agy_desc": "Chỉ cập nhật khi CLI nhàn rỗi",
             "wsl_sync_enabled": "Đồng bộ tài khoản môi trường từ xa WSL",
             "wsl_sync_enabled_desc": "Tự động đồng bộ mã token OAuth sang WSL2 qua đường dẫn chia sẻ UNC cục bộ khi chuyển tài khoản trên Windows host, ngăn ngừa lệch tài khoản khi phát triển song song với Remote-WSL.",
             "wsl_custom_home": "Thư mục Home người dùng WSL (Tùy chọn)",
@@ -763,7 +803,7 @@
             "cache_cleared_success": "Đã dọn dẹp cache, giải phóng {{size}} MB",
             "cache_not_found": "Không tìm thấy thư mục cache Antigravity",
             "debug_logs_title": "Nhật ký gỡ lỗi",
-            "debug_logs_enable_desc": "Khi bật, sẽ ghi lại toàn bộ chuỗi yêu cầu và phản hồi. Khuyến nghị chỉ bật khi khắc phục sự cố.",
+            "debug_logs_enable_desc": "Chỉ lưu toàn bộ JSON yêu cầu và phản hồi gốc của API proxy ra ổ đĩa khi có yêu cầu đến. Chỉ nên bật khi cần gỡ lỗi giao thức.",
             "debug_logs_desc": "Ghi lại toàn bộ chuỗi: đầu vào gốc, yêu cầu v1internal đã chuyển đổi và phản hồi upstream. Chỉ dùng để khắc phục sự cố, có thể chứa dữ liệu nhạy cảm.",
             "debug_log_dir": "Thư mục xuất nhật ký gỡ lỗi",
             "debug_log_dir_hint": "Để trống sẽ sử dụng thư mục mặc định: {{path}}/debug_logs",
@@ -800,7 +840,17 @@
             "antigravity_cli_path_placeholder": "Not set (Will use auto-detection)",
             "antigravity_cli_path_desc": "Set the executable path for the command line client (agy) to bypass account restrictions.",
             "antigravity_cli_path_select": "Select Antigravity CLI (agy) Executable",
-            "antigravity_cli_path_detected": "Detected CLI path updated"
+            "antigravity_cli_path_detected": "Detected CLI path updated",
+            "debug_usage": "Tệp gỡ lỗi: {{files}} · {{size}}",
+            "debug_usage_save": "Lưu để kiểm tra dung lượng trong thư mục mới.",
+            "debug_usage_unavailable": "Không thể đọc dung lượng. Vui lòng thử lại trên máy chủ.",
+            "debug_clear_btn": "Dọn dẹp",
+            "debug_clear_confirm": "Xóa {{managed}} tệp gỡ lỗi đã xác minh ({{managedSize}}) trong:\n{{dir}}\n\n(Ước tính tổng: {{files}} · {{size}}. Các tệp chưa đăng ký, bên ngoài hoặc đã chỉnh sửa sẽ được giữ lại.)",
+            "debug_clear_success": "Đã dọn {{files}} tệp gỡ lỗi (giải phóng {{size}}).",
+            "debug_max_storage_mb": "Dung lượng tối đa (MB)",
+            "debug_max_storage_mb_hint": "Tự động xóa các tệp cũ nhất khi tổng dung lượng vượt giới hạn này (0 = không giới hạn).",
+            "debug_retention_days": "Thời gian lưu giữ (Ngày)",
+            "debug_retention_days_hint": "Tự động xóa các tệp gỡ lỗi cũ hơn số ngày này (0 = không giới hạn)."
         },
         "menu": {
             "title": "Cài đặt hiển thị menu",
@@ -897,7 +947,7 @@
         },
         "debug": {
             "title": "Debug Console",
-            "desc": "View real-time application logs for debugging",
+            "desc": "Xem nhật ký hoạt động của toàn ứng dụng theo thời gian thực trong bộ nhớ (không ghi ra ổ đĩa).",
             "enabled": "Enabled",
             "disabled": "Disabled",
             "disabled_hint": "Debug Console is Off",
@@ -1063,7 +1113,9 @@
                 "tip": "Hỗ trợ HTTP, HTTPS và SOCKS5.",
                 "socks5h_hint": "Để tránh bị chặn và duy trì việc phân giải DNS từ xa (Remote DNS), hãy thay đổi giao thức thành socks5h:// một cách thủ công.",
                 "validation_error": "URL proxy là bắt buộc khi bật upstream proxy",
-                "restart_hint": "Cài đặt proxy đã lưu. Khởi động lại ứng dụng để áp dụng thay đổi."
+                "restart_hint": "Cài đặt proxy đã lưu. Khởi động lại ứng dụng để áp dụng thay đổi.",
+                "use_system_proxy": "Tự động kế thừa Proxy hệ thống",
+                "use_system_proxy_desc": "Tự động phát hiện proxy hệ điều hành và biến môi trường khi chưa cấu hình proxy thủ công (không cần chế độ TUN)"
             },
             "scheduling": {
                 "title": "Điều phối & Xoay vòng Tài khoản",
@@ -1605,6 +1657,8 @@
             "original_placeholder": "Gốc (ví dụ: gpt-4 hoặc gpt-4*)",
             "only_raw_quota_models": "Only Expose Quota Models",
             "only_raw_quota_models_tooltip": "When enabled, /v1/models only lists active quota models fetched from connected accounts, hiding built-in alias models (like gpt-4o) and image ratio variants.",
+            "hide_unlisted_official_models": "Ẩn các mô hình chính thức không hiển thị",
+            "hide_unlisted_official_models_tooltip": "Khi bật, ẩn và chặn các mô hình không hiển thị trên giao diện client chính thức (như gemini-3.5-flash-lite) trên /v1/models, định tuyến proxy và làm nóng.",
             "preset_default": "Default Preset",
             "preset_default_desc": "GPT-4 → Gemini Pro, Claude → Opus",
             "preset_performance": "Performance First",

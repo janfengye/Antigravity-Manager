@@ -1,3 +1,4 @@
+import { TeamQuota, hasSharedQuota, workspaceLabel } from './TeamQuota';
 /**
  * 账号表格组件
  * 支持拖拽排序功能，用户可以通过拖拽行来调整账号顺序
@@ -48,7 +49,7 @@ import {
     EyeOff,
 } from 'lucide-react';
 import { type Account, type ActiveClientsStatus, getAccountTier, hasAccountFlagshipCapability, hasCustomModelPriorities } from '../../types/account';
-import { formatAccountPriorityBadge, formatAccountPriorityTooltip } from '../../utils/modelPriority';
+import { formatAccountPriorityBadge, formatAccountPriorityTooltip, isValidPriorityNumber } from '../../utils/modelPriority';
 import { useTranslation } from 'react-i18next';
 import { cn } from '../../utils/cn';
 
@@ -62,6 +63,7 @@ import { showToast } from '../common/ToastContainer';
 import { exportAccounts, releaseAccountQoSJail } from '../../services/accountService';
 import { copyToClipboard } from '../../utils/clipboard';
 import AccountSwitchMenu from './AccountSwitchMenu';
+import { ChannelBadge } from './ChannelBadge';
 import { QoSStatusBadge } from './QoSStatusBadge';
 import { getLiveLimitForModel } from '../../utils/liveLimit';
 import { isValidationBlockActive } from '../../utils/accountStatus';
@@ -398,7 +400,7 @@ function AccountRowContent({
     return (
         <>
             {/* 邮箱列 */}
-            <td className="px-2 py-1.5 align-middle max-w-[320px]">
+            <td className="px-2 py-1.5 align-middle w-[205px] xl:w-[275px] max-w-[205px] xl:max-w-[275px]">
                 <div className="flex flex-col gap-1 min-w-0">
                     <div className="flex items-center gap-1.5 min-w-0">
                         <span className={cn(
@@ -407,6 +409,7 @@ function AccountRowContent({
                         )} title={account.email}>
                             {account.email}
                         </span>
+                        <ChannelBadge account={account} />
                         <button
                             type="button"
                             onClick={handleCopyCredentials}
@@ -580,7 +583,7 @@ function AccountRowContent({
                                 return (
                                     <span className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-[10px] font-bold shadow-sm hover:scale-105 transition-transform cursor-default" title={account.token?.project_id ? `GCP Project: ${account.token.project_id}` : 'GCP / Vertex AI Enterprise'}>
                                         <Diamond className="w-2.5 h-2.5 fill-current" />
-                                        ENTERPRISE
+                                        <span className="whitespace-normal break-words">{workspaceLabel(account.quota) ?? 'ENTERPRISE'}</span>
                                     </span>
                                 );
                             } else if (tier === 'pro') {
@@ -619,11 +622,11 @@ function AccountRowContent({
                         {/* 优先级 */}
                         <span
                             className={cn(
-                                "px-2 py-0.5 rounded-md text-[10px] font-bold",
+                                "inline-flex items-center whitespace-nowrap px-2 py-0.5 rounded-md text-[10px] font-bold tabular-nums",
                                 isPedaling
                                     ? "bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 border border-amber-300/80 dark:border-amber-700/80 shadow-2xs"
-                                    : hasCustomModelPriorities(account)
-                                        ? "bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/50"
+                                    : hasCustomModelPriorities(account) || (isValidPriorityNumber(account.priority) && account.priority !== 50)
+                                        ? "bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/50"
                                         : "bg-gray-100 dark:bg-base-300 text-gray-500 dark:text-gray-400"
                             )}
                             title={formatAccountPriorityTooltip(account, {
@@ -631,7 +634,7 @@ function AccountRowContent({
                                 defaultHint: t('accounts.priority_hint'),
                             })}
                         >
-                            {formatAccountPriorityBadge(account, t('accounts.priority'))}
+                            {formatAccountPriorityBadge(account)}
                         </span>
                         {/* 多标签平铺渲染 (最多显示 2 个，超出的显示 +N 徽章，点击直接编辑标签) */}
                         {tags.length > 0 && (
@@ -726,6 +729,8 @@ function AccountRowContent({
                             {t('accounts.view_error')}
                         </button>
                     </div>
+                ) : hasSharedQuota(account.quota) ? (
+                    <TeamQuota quota={account.quota} />
                 ) : (
                     <div className="flex flex-col gap-1.5 py-0.5">
                         {(() => {
@@ -780,14 +785,14 @@ function AccountRowContent({
 
             {/* 操作列 */}
             <td className={cn(
-                "px-1 py-1 sticky right-0 w-[164px] min-w-[164px] max-w-[164px] z-10 shadow-[-12px_0_12px_-12px_rgba(0,0,0,0.1)] dark:shadow-[-12px_0_12px_-12px_rgba(255,255,255,0.05)] text-center align-middle",
+                "px-1 py-1 sticky right-0 w-[152px] min-w-[152px] max-w-[152px] z-10 shadow-[-12px_0_12px_-12px_rgba(0,0,0,0.1)] dark:shadow-[-12px_0_12px_-12px_rgba(255,255,255,0.05)] text-center align-middle",
                 // 动态背景色处理
                 isRowActive
                     ? "bg-[#f1f6ff] dark:bg-[#1e2330]" // 接近 blue-50/50 的实色
                     : "bg-white dark:bg-base-100",
                 !isRowActive && "group-hover:bg-gray-50 dark:group-hover:bg-base-200"
             )}>
-                <div className="grid grid-cols-2 gap-1 w-full max-w-[156px] mx-auto">
+                <div className="grid grid-cols-2 gap-1 w-full max-w-[144px] mx-auto">
                     {/* 1. 切换（点击向上展开 4 个客户端微标选项） */}
                     <AccountSwitchMenu
                         accountId={account.id}
@@ -1066,7 +1071,7 @@ function AccountTable({
                                     />
                                 </div>
                             </th>
-                            <th scope="col" className="px-2 py-1 text-left rtl:text-right text-xs font-medium text-gray-600 dark:text-gray-300 uppercase tracking-wider w-[300px] whitespace-nowrap">
+                            <th scope="col" className="px-2 py-1 text-left rtl:text-right text-xs font-medium text-gray-600 dark:text-gray-300 uppercase tracking-wider w-[205px] xl:w-[275px] whitespace-nowrap">
                                 <span>{t('accounts.table.email')}</span>
                             </th>
                             <th
@@ -1078,7 +1083,7 @@ function AccountTable({
                                             : 'descending'
                                         : undefined
                                 }
-                                className="px-2 py-1 text-left rtl:text-right text-xs font-medium text-gray-600 dark:text-gray-300 uppercase tracking-wider min-w-[340px] whitespace-nowrap"
+                                className="px-2 py-1 text-left rtl:text-right text-xs font-medium text-gray-600 dark:text-gray-300 uppercase tracking-wider min-w-[432px] whitespace-nowrap"
                             >
                                 <div className="inline-flex items-center gap-2">
                                     <button
@@ -1153,7 +1158,7 @@ function AccountTable({
                                             : 'descending'
                                         : undefined
                                 }
-                                className="px-2 py-1 text-left rtl:text-right text-xs font-medium text-gray-600 dark:text-gray-300 uppercase tracking-wider w-[90px] whitespace-nowrap"
+                                className="px-2 py-1 text-left rtl:text-right text-xs font-medium text-gray-600 dark:text-gray-300 uppercase tracking-wider w-[98px] whitespace-nowrap"
                             >
                                 <button
                                     type="button"
@@ -1178,7 +1183,7 @@ function AccountTable({
                                     )}
                                 </button>
                             </th>
-                            <th scope="col" className="px-1 py-1 text-xs font-medium text-gray-600 dark:text-gray-300 uppercase tracking-wider whitespace-nowrap sticky right-0 w-[164px] min-w-[164px] max-w-[164px] bg-gray-50 dark:bg-base-200 z-20 shadow-[-12px_0_12px_-12px_rgba(0,0,0,0.1)] dark:shadow-[-12px_0_12px_-12px_rgba(255,255,255,0.05)] text-center">{t('accounts.table.actions')}</th>
+                            <th scope="col" className="px-1 py-1 text-xs font-medium text-gray-600 dark:text-gray-300 uppercase tracking-wider whitespace-nowrap sticky right-0 w-[152px] min-w-[152px] max-w-[152px] bg-gray-50 dark:bg-base-200 z-20 shadow-[-12px_0_12px_-12px_rgba(0,0,0,0.1)] dark:shadow-[-12px_0_12px_-12px_rgba(255,255,255,0.05)] text-center">{t('accounts.table.actions')}</th>
                         </tr >
                     </thead >
                     <SortableContext items={accountIds} strategy={verticalListSortingStrategy}>

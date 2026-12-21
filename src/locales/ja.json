@@ -1,4 +1,13 @@
 {
+    "announcements": {
+        "title": "お知らせ",
+        "heading": "Antigravity 2.40+ の認証変更",
+        "body": "旧個人認証のみでも切り替えられますが、約1時間後の更新時にログアウトする場合があります。",
+        "action": "アカウントの「旧個人 +」から Unified を選び、同じ Google アカウントでログインすると両方の認証が保存されます。",
+        "ack": "確認しました。今後は表示しない",
+        "warning": "切り替えました。約1時間後のログアウトを防ぐため Unified 認証を追加してください。",
+        "team": "チーム共通クォータ / 従量課金 (PAYG)"
+    },
     "thinking_adaptive": {
         "title": "思考レベル：ゲートウェイ適応（公式カタログ駆動）",
         "tag": "推奨",
@@ -523,6 +532,20 @@
         "switch_next_short": "次へ",
         "weekly_exhausted_tooltip": "週間クォータが枯渇し、自動保護が有効化されました",
         "type": {
+            "modern": "企業 / Unified (2.40+)",
+            "gcp_opt_in": "企業の GCP / Vertex AI プロジェクトを使用（個人はオフ）",
+            "legacy": "旧個人",
+            "dual": "デュアル",
+            "channel_badge": {
+                "enterprise": "企",
+                "enterprise_title": "企業チャネル",
+                "personal_title": "個人チャネル：同じ Google アカウントで企業チャネルの認証を追加",
+                "dual_title": "デュアルチャネル：個人 + 企業"
+            },
+            "unknown_channel": "不明",
+            "supplement": "アカウントの「旧個人 +」から Unified を選び、同じ Google アカウントでログインすると両方の認証が保存されます。",
+            "unified": "Unified (2.40+)",
+            "unified_desc": "アカウントの「旧個人 +」から Unified を選び、同じ Google アカウントでログインすると両方の認証が保存されます。",
             "personal": "個人アカウント (Personal)",
             "enterprise": "企業 / GCP (Vertex AI)"
         },
@@ -549,7 +572,13 @@
         "selected_count": "{{count}} 件選択中",
         "clear_selection": "選択解除",
         "select_all": "すべてのアカウントを選択",
-        "select_account": "{{email}} を選択"
+        "select_account": "{{email}} を選択",
+        "tag_editor": {
+            "preset_manage": "管理",
+            "preset_done": "完了",
+            "preset_reset": "リセット",
+            "preset_add_placeholder": "新しいクイックタグ..."
+        }
     },
     "settings": {
         "save": "設定を保存",
@@ -617,17 +646,28 @@
             "auto_sync": "現在のアカウントの自動同期",
             "auto_sync_desc": "現在アクティブなアカウントの情報を定期的に自動同期する",
             "sync_interval": "同期間隔 (秒)",
-            "auto_switch_classic": "クラシック版 自動ホットスワップ",
-            "auto_switch_classic_badge": "クラシック版限定",
-            "auto_switch_classic_desc": "バックグラウンド巡回時に Antigravity クラシック版の現在アカウントのクォータが閾値を下回った場合、プールから利用可能な最適アカウントへ自動で無感切り替えします（クラシック単体版限定。IDE版およびCLIはクライアント構造の制約によりサポート外です）。",
+            "auto_switch_classic": "自動ホットスワップ",
+            "auto_switch_classic_badge": "クラシック",
+            "auto_switch_classic_desc": "クォータが閾値を下回った際、高残量の健全なアカウントへ自動切替します。",
             "auto_switch_threshold_label": "切り替えトリガー閾値",
-            "auto_switch_threshold_hint": "監視対象プールの残余クォータが ≤ {{pct}}% の場合に自動切り替え",
+            "auto_switch_threshold_hint": "監視プールが ≤ {{pct}}% でトリガー",
             "auto_switch_models_label": "監視クォータプール",
             "auto_switch_models_hint": "1つ以上選択してください。選択されたプールのいずれかが閾値を下回ると自動切り替えがトリガーされます。",
             "auto_switch_gemini": "Gemini プール",
             "auto_switch_gemini_desc": "Pro / Flash / 画像生成を含む",
             "auto_switch_third_party": "サードパーティモデル",
             "auto_switch_third_party_desc": "Claude 3.7 / 3.5 / GPT を含む",
+            "auto_switch_multi_badge": "マルチ対応",
+            "auto_switch_targets_label": "対象クライアント",
+            "auto_switch_targets_hint": "既定はクラシック、agy は待機時のみ",
+            "auto_switch_target_classic": "クラシック",
+            "auto_switch_target_classic_desc": "language_server を熱切替",
+            "auto_switch_target_ide": "IDE",
+            "auto_switch_target_ide_desc": "language_server を熱切替（タイムアウト時再起動）",
+            "auto_switch_target_acp": "ACP",
+            "auto_switch_target_acp_desc": "資格情報を更新し ACP サーバー再起動",
+            "auto_switch_target_agy": "agy CLI",
+            "auto_switch_target_agy_desc": "CLI 待機時のみ資格情報を更新",
             "wsl_sync_enabled": "WSL リモート環境のアカウントを同期",
             "wsl_sync_enabled_desc": "Windows ホストでのアカウント切り替え時に、ローカル UNC 共有パス経由でトークンを WSL2 環境へ自動同期し、Remote-WSL の同時起動時におけるアカウント不整合を防止します。",
             "wsl_custom_home": "WSL ユーザーホームディレクトリ（任意）",
@@ -771,7 +811,7 @@
             "cache_cleared_success": "キャッシュをクリアしました。{{size}} MB 解放されました",
             "cache_not_found": "Antigravityキャッシュディレクトリが見つかりません",
             "debug_logs_title": "デバッグログ",
-            "debug_logs_enable_desc": "有効にすると、完全なリクエストとレスポンスチェーンが記録されます。問題のトラブルシューティング時のみ有効にすることをお勧めします。",
+            "debug_logs_enable_desc": "API プロキシがリクエストを受信した際のみ、完全な生リクエスト/レスポンス JSON をディスクに保存します。プロトコル調査時のみ有効にしてください。",
             "debug_logs_desc": "完全なチェーンを記録：元の入力、変換後のv1internalリクエスト、およびアップストリームレスポンス。トラブルシューティング専用で、機密データが含まれる可能性があります。",
             "debug_log_dir": "デバッグログ出力ディレクトリ",
             "debug_log_dir_hint": "未入力の場合はデフォルトディレクトリを使用：{{path}}/debug_logs",
@@ -800,11 +840,21 @@
             "migrate_restart_notice": "移行完了後、アプリは自動的に再起動します。",
             "migrate_confirm_btn": "移行を開始して再起動",
             "migrating_text": "データを移行中...",
-            "migrate_success": "移行が成功しました。アプリを再起動しています..."
+            "migrate_success": "移行が成功しました。アプリを再起動しています...",
+            "debug_usage": "デバッグファイル：{{files}} 件 · {{size}}",
+            "debug_usage_save": "新しいフォルダの使用量を確認するには保存してください。",
+            "debug_usage_unavailable": "使用量を取得できません。ホストマシンで再試行してください。",
+            "debug_clear_btn": "クリア",
+            "debug_clear_confirm": "次のフォルダ内の検証済みデバッグファイル {{managed}} 件（{{managedSize}}）を削除しますか？（推定合計：{{files}} 件 · {{size}}）\n{{dir}}\n\n未登録・外部作成・変更済みのファイルは保持されます。",
+            "debug_clear_success": "{{files}} 件のデバッグファイルを削除しました（{{size}} 解放）。",
+            "debug_max_storage_mb": "最大保存容量 (MB)",
+            "debug_max_storage_mb_hint": "合計サイズが上限を超えると古いファイルから自動削除します（0 で無制限）。",
+            "debug_retention_days": "保持日数",
+            "debug_retention_days_hint": "この日数を超えたデバッグファイルを自動削除します（0 で無制限）。"
         },
         "debug": {
             "title": "デバッグコンソール",
-            "desc": "デバッグやトラブルシューティング用のリアルタイムアプリログを表示",
+            "desc": "アプリ全体の実行ログをメモリ上でリアルタイム表示します（ディスクには書き込みません）。",
             "enabled": "有効",
             "disabled": "無効",
             "disabled_hint": "デバッグコンソールはオフです",
@@ -1070,7 +1120,9 @@
                 "tip": "HTTP, HTTPS, SOCKS5 をサポートしています。",
                 "socks5h_hint": "上游のリスク管理を回避し、リモートDNS解析（Remote DNS）を維持したい場合は、プロトコルを手動で socks5h:// に変更してください。",
                 "validation_error": "プロキシを有効にする場合、プロキシURLは必須です",
-                "restart_hint": "プロキシ設定が保存されました。変更を適用するにはアプリを再起動してください。"
+                "restart_hint": "プロキシ設定が保存されました。変更を適用するにはアプリを再起動してください。",
+                "use_system_proxy": "システムプロキシを自動継承",
+                "use_system_proxy_desc": "手動プロキシ未設定時にOSや環境変数のプロキシを自動検出します（TUNモード不要）"
             },
             "scheduling": {
                 "title": "アカウントローテーションとスケジューリング",
@@ -1559,6 +1611,8 @@
             "subtitle_simple": "ワイルドカードまたは完全一致マッピングでモデルルーティングをカスタマイズ",
             "only_raw_quota_models": "Only Expose Quota Models",
             "only_raw_quota_models_tooltip": "When enabled, /v1/models only lists active quota models fetched from connected accounts, hiding built-in alias models (like gpt-4o) and image ratio variants.",
+            "hide_unlisted_official_models": "公式未表示モデルを非表示",
+            "hide_unlisted_official_models_tooltip": "有効にすると、公式クライアントUIに表示されないバックグラウンド/プレースホルダーモデル（例: gemini-3.5-flash-lite）を /v1/models、プロキシ経路、ウォームアップから統一的に非表示・ブロックします。",
             "background_task_title": "バックグラウンドタスク用モデル",
             "background_task_desc": "タイトル生成や要約などのCLIバックグラウンド・補助タスク用モデル。未設定時は公式の軽量階層モデルを自動的に使用します。",
             "use_default": "システムデフォルトを使用",

@@ -1,6 +1,7 @@
 export interface UpstreamProxyConfig {
     enabled: boolean;
     url: string;
+    use_system_proxy?: boolean;
 }
 
 export type ModelBindingPolicy = 'exclusive' | 'priority';
@@ -45,6 +46,8 @@ export interface ProxyConfig {
     prompt_rewrite?: PromptRewriteConfig;
     image_thinking_mode?: 'enabled' | 'disabled'; // [NEW] 图像思维模式开关
     only_raw_quota_models?: boolean; // [NEW] 是否只暴露真实配额模型
+    hide_unlisted_official_models?: boolean; // [Issue #4358] 隐藏/禁止调用官方客户端未展示模型
+    blocked_models?: string[]; // [Issue #4358] 自定义隐藏/禁止调用模型黑名单
     proxy_pool?: ProxyPoolConfig;
     multimodal?: MultimodalConfig;
     stream_timeouts?: StreamTimeoutConfig;
@@ -313,6 +316,8 @@ export const RECOMMENDED_PROMPT_REWRITE_PRESETS: PromptRewriteRule[] = [
 export interface DebugLoggingConfig {
     enabled: boolean;
     output_dir?: string;
+    max_storage_mb?: number;
+    retention_days?: number;
 }
 
 export type SchedulingMode = 'CacheFirst' | 'Balance' | 'PerformanceFirst';
@@ -346,6 +351,7 @@ export interface ExperimentalConfig {
     enable_usage_scaling: boolean;
     payload_storage_mode?: 'simple' | 'full';
     request_type_mode?: 'agent' | 'standard' | 'none';
+    auto_ban_probe_on_quota?: boolean;
     log_retention_days?: number;
     thinking_store_enabled?: boolean;
     thinking_retention_days?: number;
@@ -366,6 +372,7 @@ export interface ClassicAutoSwitchConfig {
     enabled: boolean;
     threshold_percentage: number;
     monitored_models: string[];
+    targets?: string[];
 }
 
 export interface AppConfig {
@@ -374,6 +381,7 @@ export interface AppConfig {
     theme: string;
     auto_refresh: boolean;
     refresh_interval: number;
+    idle_refresh_interval?: number | null;
     /** 启动完成、账号加载就绪后异步刷新一次全部配额 */
     startup_refresh?: boolean;
     /** 批量配额刷新与启动探测时的同时探测账号数（滑动窗口容量），默认 5，范围 1~20 */
@@ -447,6 +455,7 @@ export interface ProxyEntry {
     id: string;
     name: string;
     url: string;
+    skip_tls_verify?: boolean;
     auth?: ProxyAuth;
     enabled: boolean;
     priority: number;

@@ -1,3 +1,4 @@
+import { ChannelBadge } from './ChannelBadge';
 import { ArrowRightLeft, RefreshCw, Trash2, Download, Info, Lock, Ban, Diamond, Gem, Circle, Clock, ToggleLeft, ToggleRight, Fingerprint, Shield } from 'lucide-react';
 import { Account, getAccountTier } from '../../types/account';
 import { getQuotaColor, formatTimeRemaining, getTimeRemainingColor } from '../../utils/format';
@@ -97,6 +98,7 @@ function AccountRow({ account, selected, onSelect, isCurrent, isRefreshing, isSw
                     )} title={account.email}>
                         {account.email}
                     </span>
+                    <ChannelBadge account={account} />
 
                     <div className="flex items-center gap-1.5 shrink-0">
                         {isCurrent && (
@@ -170,6 +172,13 @@ function AccountRow({ account, selected, onSelect, isCurrent, isRefreshing, isSw
                                     <span className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-gradient-to-r from-purple-600 to-pink-600 text-white text-[10px] font-bold shadow-sm hover:scale-105 transition-transform cursor-default">
                                         <Gem className="w-2.5 h-2.5 fill-current" />
                                         ULTRA
+                                    </span>
+                                );
+                            } else if (tier === 'enterprise') {
+                                return (
+                                    <span className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-[10px] font-bold shadow-sm hover:scale-105 transition-transform cursor-default" title={account.token?.project_id ? `GCP: ${account.token.project_id}` : 'GCP / Vertex AI Enterprise'}>
+                                        <Diamond className="w-2.5 h-2.5 fill-current" />
+                                        ENTERPRISE
                                     </span>
                                 );
                             } else if (tier === 'pro') {
